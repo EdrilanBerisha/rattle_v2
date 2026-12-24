@@ -24,21 +24,10 @@ this unsaved buffer" — checks run on the saved file.
 ## Running Rattle from macOS
 
 Rattle targets **x86-64 Linux only**, so on a Mac the compiler runs in a Linux
-container and the server talks to it. Point `rattle.lsp.command` at a wrapper:
-
-```jsonc
-{
-  "rattle.lsp.command": [
-    "docker", "run", "--rm",
-    "-v", "${workspaceFolder}:/src", "-w", "/src",
-    "my-rattle-image",
-    "rattle", "build", "--unproved", "--crate-name", "app",
-    "/* …your crate's library-crate flags… */"
-  ],
-  "rattle.lsp.cwd": "${workspaceFolder}",
-  "rattle.lsp.trigger": "onSave"
-}
-```
+container and the server talks to it. The [`docker/`](docker/) directory has a
+ready recipe — a toolchain image, a one-time build script, and a per-save check
+wrapper — plus the exact `rattle.lsp.command` to point the LSP at it. See
+[docker/README.md](docker/README.md).
 
 The literal token `{file}` in the command is replaced with the saved file's
 absolute path.
